@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #pg-track { position: absolute; left: 120px; top: 560px; width: 768px; height: 10px; border-radius: 5px; background: rgba(14, 26, 28, 0.16); }
+    #pg-fill { position: absolute; left: 0; top: 0; width: 768px; height: 10px; border-radius: 5px; background: #0a8f80; transform-origin: 0 50%; }
+    .pg-dot { position: absolute; top: -7px; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 5px solid #0e1a1c; }
+  </style>
+  <div id="root" data-composition-id="progress" data-width="1080" data-height="1920">
+    <div id="pg-track">
+      <div id="pg-fill"></div>
+      <div id="pg-d1" class="pg-dot" style="left: -12px"></div>
+      <div id="pg-d2" class="pg-dot" style="left: 300px"></div>
+      <div id="pg-d3" class="pg-dot" style="left: 452px"></div>
+      <div id="pg-d4" class="pg-dot" style="left: 756px"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pg-track", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+    // Steps start at local 0 / 8.3 / 12.3 and end 20.3: fill is linear progress through the build.
+    tl.fromTo("#pg-fill", { scaleX: 0 }, { scaleX: 1, duration: 20.3, ease: "none" }, 0);
+    [["#pg-d1", 0.05], ["#pg-d2", 8.3], ["#pg-d3", 12.3], ["#pg-d4", 20.1]].forEach(([d, t]) => {
+      tl.fromTo(d, { backgroundColor: "#ffffff", scale: 1 }, { backgroundColor: "#2ee6c5", scale: 1.35, duration: 0.15, ease: "power2.out" }, t);
+      tl.to(d, { scale: 1, duration: 0.25, ease: "power2.out" }, t + 0.15);
+    });
+    tl.to("#pg-track", { opacity: 0, duration: 0.15, ease: "power2.in" }, 20.12);
+    window.__timelines["progress"] = tl;
+  </script>
+</template>

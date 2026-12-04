@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #bf-wrap { position: absolute; left: 120px; top: 580px; width: 768px; text-align: center; }
+    #bf-label {
+      display: inline-block; padding: 10px 26px; border-radius: 12px; background: #0e1a1c; color: #fff;
+      font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 36px; letter-spacing: 0.14em;
+    }
+    #bf-title { margin-top: 20px; font-family: "Archivo Black", sans-serif; color: #0e1a1c; font-size: 96px; letter-spacing: -0.02em; }
+  </style>
+  <div id="root" data-composition-id="before" data-width="1080" data-height="1920">
+    <div id="bf-wrap">
+      <div id="bf-label">SEBELUM</div>
+      <div id="bf-title">KOSONG.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bf-label", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 0.04);
+    tl.fromTo("#bf-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.22);
+    tl.to("#bf-wrap", { opacity: 0, duration: 0.1, ease: "power2.in" }, 1.36);
+    window.__timelines["before"] = tl;
+  </script>
+</template>

@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .card { position: absolute; left: 120px; top: 590px; width: 768px; display: flex; align-items: center; gap: 24px; padding: 14px 18px 14px 14px; border-radius: 40px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 10px 30px rgba(14, 26, 28, 0.18); }
+    .num {
+      flex: 0 0 auto; width: 132px; height: 132px; border-radius: 30px; background: #0e1a1c; color: #2ee6c5;
+      font-family: "Archivo Black", sans-serif; font-size: 64px; display: flex; align-items: center; justify-content: center;
+    }
+    .txt { flex: 1 1 auto; position: relative; height: 132px; }
+    .kick { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 0.16em; color: #04473f; }
+    .ttl { font-family: "Archivo Black", sans-serif; font-size: 54px; line-height: 1.04; color: #0e1a1c; letter-spacing: -0.01em; margin-top: 6px; }
+    .chip {
+      position: absolute; left: 120px; top: 776px; display: inline-flex; align-items: center; gap: 12px;
+      padding: 10px 22px 10px 18px; border-radius: 999px; background: #2ee6c5; color: #0e1a1c;
+      font-family: "Archivo Black", sans-serif; font-size: 40px;
+    }
+    .chip svg { width: 40px; height: 30px; }
+    .chip-val { position: relative; display: inline-block; min-width: 64px; }
+    #s1-sub2 { position: absolute; left: 0; top: 40px; opacity: 0; }
+    #s1-v2 { position: absolute; left: 0; top: 0; opacity: 0; }
+    #s1-done {
+      position: absolute; left: 0; top: 640px; width: 1080px; text-align: center; opacity: 0;
+    }
+    #s1-done-in {
+      display: inline-flex; align-items: center; gap: 18px; padding: 22px 40px; border-radius: 26px;
+      background: #0e1a1c; color: #fff; font-family: "Archivo Black", sans-serif; font-size: 64px;
+    }
+    #s1-done-in svg { width: 64px; height: 64px; }
+  </style>
+  <div id="root" data-composition-id="step1" data-width="1080" data-height="1920">
+    <div id="s1-card" class="card">
+      <div class="num">01</div>
+      <div class="txt">
+        <div class="kick">STEP 1</div>
+        <div id="s1-sub1" class="ttl">Pasang stand</div>
+        <div id="s1-sub2" class="ttl">Level &amp; laras</div>
+      </div>
+    </div>
+    <div id="s1-chip" class="chip"><svg viewBox="0 0 40 30"><path d="M2 2 L18 15 L2 28 Z M20 2 L36 15 L20 28 Z" fill="#0e1a1c"/></svg><span class="chip-val"><span id="s1-v1">3×</span><span id="s1-v2">8×</span></span></div>
+    <div id="s1-done">
+      <div id="s1-done-in">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2ee6c5"/><path id="s1-tick" d="M18 33 L28 43 L47 22" stroke="#0e1a1c" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48" stroke-dashoffset="48"/></svg>
+        STAND SIAP
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-card .num", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.08);
+    tl.fromTo("#s1-card .kick", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13 }, 0.18);
+    tl.fromTo("#s1-sub1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 0.24);
+    tl.fromTo("#s1-chip", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 0.36);
+    // Speed jumps to 8x on the cut at 3.0
+    tl.to("#s1-sub1", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 2.9);
+    tl.fromTo("#s1-sub2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 3.02);
+    tl.to("#s1-v1", { opacity: 0, y: -24, duration: 0.12, ease: "power2.in" }, 2.94);
+    tl.fromTo("#s1-v2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.2, ease: "expo.out" }, 3.0);
+    tl.set("#s1-chip", { scale: 1.18 }, 3.0);
+    tl.to("#s1-chip", { scale: 1, duration: 0.3, ease: "expo.out" }, 3.0);
+    // Card leaves as the stand is finished.
+    tl.to(["#s1-card", "#s1-chip"], { opacity: 0, y: -30, duration: 0.2, ease: "power3.in" }, 6.35);
+    tl.fromTo("#s1-done", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 6.66);
+    tl.to("#s1-tick", { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 6.85);
+    tl.to("#s1-done", { opacity: 0, x: -160, filter: "blur(10px)", duration: 0.14, ease: "power3.in" }, 8.14);
+    window.__timelines["step1"] = tl;
+  </script>
+</template>

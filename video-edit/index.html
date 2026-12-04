@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+      /* Camera wrapper: every punch-in / whip moves this, never the timed <video>. */
+      #cam {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 66%;
+        z-index: 1;
+      }
+      #cam video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      #flash {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        opacity: 0;
+        z-index: 5;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="29"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <!-- ============ FOOTAGE (edit decision list) ============
+           A = IMG_3031 (stand), B = IMG_3032 (sump tank)
+           Dead air, repeated adjusting and wiping are removed by cutting
+           and by speed ramps (data-playback-rate). -->
+      <div id="cam">
+        <!-- 0.00 HOOK: the finished result first (B 209.4-210.5s, slow-mo: the only clean window) -->
+        <video id="v-hook" class="clip" src="assets/clip_3032.mp4"
+          data-start="0" data-duration="2.4" data-media-start="209.4" data-playback-rate="0.45"
+          data-track-index="0" data-has-audio="true" data-volume="0.5" playsinline></video>
+        <!-- 2.40 BEFORE: empty corner (A 3.0s; first 19 s of empty room cut) -->
+        <video id="v-before" class="clip" src="assets/clip_3031.mp4"
+          data-start="2.4" data-duration="1.5" data-media-start="3"
+          data-track-index="0" data-has-audio="true" data-volume="0.5" playsinline></video>
+        <!-- 3.90 STEP 1: stand carried in, 3x (A 19-28s) -->
+        <video id="v-stand-in" class="clip" src="assets/clip_3031.mp4"
+          data-start="3.9" data-duration="3" data-media-start="19" data-playback-rate="3"
+          data-track-index="0" muted playsinline></video>
+        <!-- 6.90 STEP 1: levelling / adjusting, 8x (A 29-57s, repetitive) -->
+        <video id="v-adjust" class="clip" src="assets/clip_3031.mp4"
+          data-start="6.9" data-duration="3.5" data-media-start="29" data-playback-rate="8"
+          data-track-index="0" muted playsinline></video>
+        <!-- 10.40 stand done (A 62-64.7s) -->
+        <video id="v-stand-done" class="clip" src="assets/clip_3031.mp4"
+          data-start="10.4" data-duration="1.8" data-media-start="62" data-playback-rate="1.5"
+          data-track-index="0" muted playsinline></video>
+        <!-- 12.20 STEP 2: sump tank goes in, 4x (B 13-29s) -->
+        <video id="v-tank-in" class="clip" src="assets/clip_3032.mp4"
+          data-start="12.2" data-duration="4" data-media-start="13" data-playback-rate="4"
+          data-track-index="0" muted playsinline></video>
+        <!-- 16.20 STEP 3: wipe & align, 10x (B 40-80s) -->
+        <video id="v-clean-a" class="clip" src="assets/clip_3032.mp4"
+          data-start="16.2" data-duration="4" data-media-start="40" data-playback-rate="10"
+          data-track-index="0" muted playsinline></video>
+        <!-- 20.20 STEP 3: final tidy, 10x (B 160-200s; 80-160s repeated wiping cut) -->
+        <video id="v-clean-b" class="clip" src="assets/clip_3032.mp4"
+          data-start="20.2" data-duration="4" data-media-start="160" data-playback-rate="10"
+          data-track-index="0" muted playsinline></video>
+        <!-- 24.20 REVEAL: finished, slow-mo hold (B 209.4-210.5s) -->
+        <video id="v-final" class="clip" src="assets/clip_3032.mp4"
+          data-start="24.2" data-duration="4.8" data-media-start="209.4" data-playback-rate="0.22"
+          data-track-index="0" muted playsinline></video>
+      </div>
+
+      <div id="flash"></div>
+
+      <!-- ============ GRAPHICS ============ -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="2.4" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <div id="before" data-composition-id="before" data-composition-src="compositions/before.html"
+        data-start="2.4" data-duration="1.5" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <div id="step1" data-composition-id="step1" data-composition-src="compositions/step1.html"
+        data-start="3.9" data-duration="8.3" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <div id="step2" data-composition-id="step2" data-composition-src="compositions/step2.html"
+        data-start="12.2" data-duration="4" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <div id="step3" data-composition-id="step3" data-composition-src="compositions/step3.html"
+        data-start="16.2" data-duration="8" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="24.2" data-duration="4.8" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <div id="progress" data-composition-id="progress" data-composition-src="compositions/progress.html"
+        data-start="3.9" data-duration="20.3" data-track-index="2" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 9"></div>
+
+      <!-- ============ SOUND EFFECTS (peak lands 1 frame after the picture) ============ -->
+      <audio id="sfx-hook-hit" src="assets/sfx/impact-bass-1.mp3" data-start="0.02" data-duration="1.6" data-volume="0.55" data-fade-out="0.6" data-track-index="3"></audio>
+      <audio id="sfx-whip-1" src="assets/sfx/whoosh.mp3" data-start="2.27" data-duration="0.5" data-volume="0.8" data-track-index="3"></audio>
+      <audio id="sfx-whip-2" src="assets/sfx/whoosh-cinematic.mp3" data-start="3.33" data-media-start="1.9" data-duration="1.2" data-volume="0.55" data-fade-out="0.4" data-track-index="4"></audio>
+      <audio id="sfx-chip-1" src="assets/sfx/click-soft.mp3" data-start="4.25" data-duration="0.3" data-volume="1" data-track-index="3"></audio>
+      <audio id="sfx-chip-2" src="assets/sfx/click-soft.mp3" data-start="6.87" data-duration="0.3" data-volume="1" data-track-index="3"></audio>
+      <audio id="sfx-done-1" src="assets/sfx/pop.mp3" data-start="10.6" data-duration="0.5" data-volume="0.9" data-track-index="3"></audio>
+      <audio id="sfx-whip-3" src="assets/sfx/whoosh.mp3" data-start="12.07" data-duration="0.5" data-volume="0.75" data-track-index="3"></audio>
+      <audio id="sfx-chip-3" src="assets/sfx/click-soft.mp3" data-start="12.55" data-duration="0.3" data-volume="1" data-track-index="4"></audio>
+      <audio id="sfx-whip-4" src="assets/sfx/whoosh-cinematic.mp3" data-start="15.63" data-media-start="1.9" data-duration="1.2" data-volume="0.55" data-fade-out="0.4" data-track-index="3"></audio>
+      <audio id="sfx-chip-4" src="assets/sfx/click-soft.mp3" data-start="16.55" data-duration="0.3" data-volume="1" data-track-index="4"></audio>
+      <audio id="sfx-jump" src="assets/sfx/whoosh.mp3" data-start="20.07" data-duration="0.5" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx-riser" src="assets/sfx/riser.mp3" data-start="20.76" data-duration="3.6" data-volume="0.45" data-fade-in="0.8" data-fade-out="0.25" data-track-index="4"></audio>
+      <audio id="sfx-reveal" src="assets/sfx/impact-bass-1.mp3" data-start="24.16" data-duration="2" data-volume="0.6" data-fade-out="0.8" data-track-index="3"></audio>
+      <audio id="sfx-sparkle" src="assets/sfx/sparkle.mp3" data-start="24.5" data-duration="1.8" data-volume="0.35" data-fade-out="0.6" data-track-index="5"></audio>
+      <audio id="sfx-cta" src="assets/sfx/pop.mp3" data-start="25.33" data-duration="0.5" data-volume="0.9" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const cam = "#cam";
+      tl.set("#flash", { opacity: 0 }, 0);
+
+      // HOOK: start tight on the tank, pull back to reveal the whole build.
+      tl.fromTo(cam, { scale: 1.32, x: 0 }, { scale: 1.08, duration: 2.3, ease: "power2.out" }, 0);
+      // Whip out of the hook (fast move left), land the BEFORE shot from the right.
+      tl.to(cam, { x: -260, duration: 0.13, ease: "power3.in" }, 2.27);
+      tl.set(cam, { x: 260, scale: 1 }, 2.4);
+      tl.to(cam, { x: 0, duration: 0.3, ease: "expo.out" }, 2.4);
+
+      // BEFORE -> STEP 1: white flash dip (empty room "fills up").
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.1, ease: "power2.in" }, 3.8);
+      tl.to("#flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 3.9);
+
+      // STEP 1 levelling (8x): gentle punch-in on the stand.
+      tl.set(cam, { scale: 1, x: 0 }, 6.9);
+      tl.to(cam, { scale: 1.12, duration: 0.5, ease: "expo.out" }, 6.9);
+      // Stand done: punch back out on the cut.
+      tl.set(cam, { scale: 1.12 }, 10.39);
+      tl.to(cam, { scale: 1, duration: 0.45, ease: "expo.out" }, 10.4);
+
+      // STEP 2 whip in from the right.
+      tl.to(cam, { x: -260, duration: 0.13, ease: "power3.in" }, 12.07);
+      tl.set(cam, { x: 260, scale: 1 }, 12.2);
+      tl.to(cam, { x: 0, duration: 0.3, ease: "expo.out" }, 12.2);
+
+      // STEP 3: punch-in on the tank (the work happens low in frame).
+      tl.set(cam, { scale: 1, x: 0 }, 16.2);
+      tl.to(cam, { scale: 1.18, duration: 0.5, ease: "expo.out" }, 16.2);
+      // Jump cut inside step 3: snap scale for a hard punch.
+      tl.set(cam, { scale: 1.28 }, 20.2);
+      tl.to(cam, { scale: 1.18, duration: 0.4, ease: "expo.out" }, 20.2);
+
+      // REVEAL: flash + punch out to the full result.
+      tl.to("#flash", { opacity: 0.9, duration: 0.08, ease: "power2.in" }, 24.12);
+      tl.to("#flash", { opacity: 0, duration: 0.45, ease: "power2.out" }, 24.2);
+      tl.set(cam, { scale: 1.25, x: 0 }, 24.2);
+      tl.to(cam, { scale: 1.0, duration: 0.9, ease: "expo.out" }, 24.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

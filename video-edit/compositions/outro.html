@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ot-wrap { position: absolute; left: 120px; top: 560px; width: 768px; text-align: center; }
+    #ot-title { font-family: "Archivo Black", sans-serif; font-size: 120px; line-height: 1; color: #0e1a1c; letter-spacing: -0.03em; }
+    #ot-title .w { display: inline-block; }
+    #ot-title .acc { color: #04473f; }
+    #ot-list { margin-top: 26px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 36px; color: #0e1a1c; letter-spacing: 0.04em; }
+    #ot-list span { display: inline-block; margin: 0 12px; }
+    #ot-cta {
+      display: inline-flex; align-items: center; gap: 14px; margin-top: 36px; padding: 20px 36px; border-radius: 999px;
+      background: #0e1a1c; color: #2ee6c5; font-family: "Archivo Black", sans-serif; font-size: 40px;
+    }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <div id="ot-wrap">
+      <div id="ot-title"><span id="ot-w1" class="w">SUMP</span> <span id="ot-w2" class="w acc">SIAP.</span></div>
+      <div id="ot-list"><span id="ot-i1">✓ Stand</span><span id="ot-i2">✓ Sump tank</span></div>
+      <div id="ot-cta">FOLLOW UNTUK PART 2</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ot-w1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out" }, 0.1);
+    tl.fromTo("#ot-w2", { opacity: 0, filter: "blur(6px)", scale: 1.3 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.3, ease: "expo.out" }, 0.17);
+    tl.fromTo("#ot-i1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 0.75);
+    tl.fromTo("#ot-i2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 0.85);
+    tl.fromTo("#ot-cta", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 1.12);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>
